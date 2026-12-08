@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Cinematography, editing and colour grading portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ring.css">
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" id="logo">framesbyyou</a>
+    <nav class="nav-links">
+      <a href="#branding">Work</a>
+      <a href="#portraits">Films</a>
+      <a href="#services">Services</a>
+      <a href="#contactForm" class="nav-cta">Connect</a>
+    </nav>
+  </header>
+
+  <!-- Everything above the contact section. It scrolls away at the end to uncover the contact. -->
+  <div class="page" id="top">
+
+    <!-- 1. HERO: tall photo pans head→feet, then the white panel slides up over it -->
+    <section class="hero pan" data-pan>
+      <div class="pan-sticky">
+        <img class="pan-img" id="heroImg" alt="">
+        <div class="vignette"></div>
+        <p class="pan-caption" id="heroCaption"></p>
+      </div>
+      <div class="pan-spacer"></div>
+      <div class="intro">
+        <span class="intro-label" id="heroLabel"></span>
+        <h1 class="intro-title" id="heroHeadline"></h1>
+        <div class="intro-copy">
+          <p class="reveal" id="heroBio"></p>
+          <a href="#contact" class="text-link">Start a project →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHOWREEL: small card that grows as you scroll -->
+    <section class="showreel dark">
+      <div class="section-head center fade">
+        <h2 id="showreelTitle"></h2>
+        <p id="showreelSub"></p>
+      </div>
+      <div class="grow"><div class="grow-inner" id="showreelMedia"></div></div>
+    </section>
+
+    <!-- 3–8. Work sections, built from js/content.js -->
+    <div id="sections"></div>
+
+    <!-- 9. OUTRO: second panning photo with a closing line -->
+    <section class="outro pan" data-pan>
+      <div class="pan-sticky">
+        <img class="pan-img" id="outroImg" alt="">
+        <div class="vignette"></div>
+        <div class="outro-text">
+          <h2 id="outroLine"></h2>
+          <p id="outroContact"></p>
+        </div>
+      </div>
+      <div class="pan-spacer"></div>
+    </section>
+  </div>
+
+  <!-- 10. CONTACT: sits underneath and is uncovered as the page above scrolls away -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <span class="eyebrow">Contact</span>
+      <h2>Have a story to shoot?</h2>
+      <p class="contact-sub">Tell me about it. I reply within a day.</p>
+      <form class="contact-form" id="contactForm" method="POST">
+        <div class="row">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+        </div>
+        <input type="tel" name="phone" placeholder="Phone / WhatsApp (optional)">
+        <textarea name="message" rows="4" placeholder="What are we making?" required></textarea>
+        <!-- spam trap: real visitors never see or fill this -->
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn">Send it</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+    <footer class="footer">
+      <span id="footerName"></span>
+      <span><a id="mailLink" href="#">Email</a> · <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></span>
+      <span>© <span id="year"></span></span>
+    </footer>
+  </section>
+
+  <!-- Smooth scrolling (optional: the site still works if this fails to load) -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/ring.js"></script>
+</body>
+</html>
